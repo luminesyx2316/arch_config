@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arch_config · Arch Linux 图形化配置中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 6C28.6 14.3 26.2 19.6 22.3 26.2C24.8 28.8 27.9 31.8 33 35.1C27.5 32.8 23.7 30.6 20.8 28.5C15.5 39.2 10.6 48.2 6 58C14.7 52.9 21.8 49.8 28.5 48.6C28.2 47.4 28.1 46 28.1 44.6C28.2 38.7 31.2 34.2 34.8 34.5C38.4 34.8 41 39.7 40.9 45.6C40.9 46.7 40.8 47.7 40.6 48.7C47.2 50 54.1 53.1 62 58C59.8 53.9 57.9 50.2 56.1 46.7C53.2 44.5 50.2 41.7 44.2 38.6C48.4 39.7 51.4 41 53.7 42.3C41.8 20.6 39.8 17.6 32 6Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Canvas: Deep Gradient + Ambient High-Blur Luminous Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-magenta"></div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="app-shell">
+    <!-- Left Glass Sidebar Navigation -->
+    <aside class="sidebar glass-rail">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="archGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#e879f9" />
+              </linearGradient>
+            </defs>
+            <path d="M32 6C28.6 14.3 26.2 19.6 22.3 26.2C24.8 28.8 27.9 31.8 33 35.1C27.5 32.8 23.7 30.6 20.8 28.5C15.5 39.2 10.6 48.2 6 58C14.7 52.9 21.8 49.8 28.5 48.6C28.2 47.4 28.1 46 28.1 44.6C28.2 38.7 31.2 34.2 34.8 34.5C38.4 34.8 41 39.7 40.9 45.6C40.9 46.7 40.8 47.7 40.6 48.7C47.2 50 54.1 53.1 62 58C59.8 53.9 57.9 50.2 56.1 46.7C53.2 44.5 50.2 41.7 44.2 38.6C48.4 39.7 51.4 41 53.7 42.3C41.8 20.6 39.8 17.6 32 6Z" fill="url(#archGrad)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">arch_config</div>
+          <div class="brand-sub" id="appVersion">Arch Linux GUI</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList" aria-label="配置模块导航">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="nav-label">系统概览</span>
+        </button>
+
+        <button class="nav-item" data-tab="mirrors">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+          </span>
+          <span class="nav-label">软件源镜像</span>
+        </button>
+
+        <button class="nav-item" data-tab="pacman">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <span class="nav-label">Pacman 配置</span>
+        </button>
+
+        <button class="nav-item" data-tab="makepkg">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="nav-label">Makepkg 与编译</span>
+        </button>
+
+        <button class="nav-item" data-tab="system">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </span>
+          <span class="nav-label">区域与时间</span>
+        </button>
+
+        <button class="nav-item" data-tab="boot">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          </span>
+          <span class="nav-label">内核与引导</span>
+        </button>
+
+        <button class="nav-item" data-tab="services">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span class="nav-label">服务与维护</span>
+        </button>
+
+        <button class="nav-item" data-tab="backups">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15 15"/></svg>
+          </span>
+          <span class="nav-label">备份与日志</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-pill" id="connectionBadge">
+          <span class="status-dot connected"></span>
+          <span id="connectionText">实时连接中</span>
+        </div>
+        <div class="sidebar-tip">关闭标签页或终端按 Ctrl+C 将自动停止服务</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-column">
+      <!-- Top Glass Header Bar -->
+      <header class="topbar glass-header">
+        <div class="topbar-left">
+          <h1 class="page-title" id="pageTitle">系统概览</h1>
+          <p class="page-subtitle" id="pageSubtitle">查看 Arch Linux 核心状态、软件源健康度与快捷操作</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="dryrun-toggle" title="演练模式下不会实际修改系统文件，仅生成 Diff 与手动命令">
+            <input type="checkbox" id="globalDryRun" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="dryrun-label">演练模式</span>
+          </label>
+
+          <!-- Compact Theme & Palette Customizer Anchor -->
+          <div class="theme-anchor" id="themeAnchor">
+            <button class="btn btn-glass btn-sm" id="btnThemePanel" aria-haspopup="true" aria-expanded="false" title="自定义网站配色与深浅色主题">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <span>配色</span>
+            </button>
+
+            <div class="theme-popover glass-modal hidden" id="themePopover" role="dialog" aria-label="自定义配色与主题">
+              <div class="theme-pop-head">
+                <div>
+                  <div class="theme-pop-title">主题与配色</div>
+                  <div class="theme-pop-sub">自动保存至本地配置</div>
+                </div>
+                <button class="icon-btn icon-btn-sm" id="btnCloseThemePop" aria-label="关闭配色面板">✕</button>
+              </div>
+
+              <!-- Dark / Light Mode Segmented Switch -->
+              <div class="theme-section">
+                <div class="theme-sec-label">外观模式</div>
+                <div class="mode-segment" role="group" aria-label="深浅色模式切换">
+                  <button class="mode-btn active" data-mode="dark" id="modeBtnDark">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>深色模式</span>
+                  </button>
+                  <button class="mode-btn" data-mode="light" id="modeBtnLight">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <span>浅色模式</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Curated Glass Presets -->
+              <div class="theme-section">
+                <div class="theme-sec-label">精选玻璃预设</div>
+                <div class="theme-preset-grid" id="themePresetGrid"></div>
+              </div>
+
+              <!-- Custom Color Pickers -->
+              <div class="theme-section">
+                <div class="theme-sec-label">自定义主色与画布渐变</div>
+                <div class="color-picker-grid">
+                  <label class="color-item">
+                    <span>强调主色</span>
+                    <div class="color-swatch-wrap">
+                      <input type="color" id="pickAccent1" />
+                      <code id="hexAccent1">#38bdf8</code>
+                    </div>
+                  </label>
+                  <label class="color-item">
+                    <span>强调辅色</span>
+                    <div class="color-swatch-wrap">
+                      <input type="color" id="pickAccent2" />
+                      <code id="hexAccent2">#818cf8</code>
+                    </div>
+                  </label>
+                  <label class="color-item">
+                    <span>背景起点</span>
+                    <div class="color-swatch-wrap">
+                      <input type="color" id="pickBgStart" />
+                      <code id="hexBgStart">#0f172a</code>
+                    </div>
+                  </label>
+                  <label class="color-item">
+                    <span>背景终点</span>
+                    <div class="color-swatch-wrap">
+                      <input type="color" id="pickBgEnd" />
+                      <code id="hexBgEnd">#1e1b4b</code>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Ambient Refraction Orbs -->
+              <div class="theme-section">
+                <div class="theme-sec-label">背景折射光晕球色</div>
+                <div class="orb-picker-row">
+                  <label class="orb-chip">
+                    <input type="color" id="pickOrb1" />
+                    <span>光晕 1</span>
+                  </label>
+                  <label class="orb-chip">
+                    <input type="color" id="pickOrb2" />
+                    <span>光晕 2</span>
+                  </label>
+                  <label class="orb-chip">
+                    <input type="color" id="pickOrb3" />
+                    <span>光晕 3</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Glass Blur Slider -->
+              <div class="theme-section">
+                <div class="theme-slider-head">
+                  <span class="theme-sec-label" style="margin:0;">毛玻璃模糊度</span>
+                  <span class="theme-blur-val" id="blurValLabel">16px</span>
+                </div>
+                <input type="range" class="range-input" id="pickBlur" min="8" max="24" step="1" value="16" />
+              </div>
+
+              <div class="theme-pop-foot">
+                <button class="btn btn-glass btn-xs" id="btnResetTheme">恢复默认</button>
+                <span class="theme-save-hint" id="themeSaveHint">实时生效</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-glass btn-sm" id="btnRefresh" title="刷新当前页面数据">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>刷新</span>
+          </button>
+          <button class="btn btn-glass btn-danger-ghost btn-sm" id="btnShutdown" title="安全退出 arch_config 后台服务">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+            <span>关闭退出</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Tab Content Viewport -->
+      <main class="content-area" id="contentArea">
+        <div class="loading-state glass-card">
+          <div class="spinner"></div>
+          <p>正在读取 Arch Linux 系统配置...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Diff & Confirmation Modal (Glass Layer 0.18) -->
+  <div class="modal-backdrop hidden" id="diffModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel glass-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">变更预览</h2>
+          <p class="modal-desc" id="modalDesc">确认将要写入系统配置文件的差异内容</p>
+        </div>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Shutdown Overlay -->
+  <div class="modal-backdrop hidden" id="shutdownOverlay">
+    <div class="modal-panel glass-modal shutdown-card">
+      <div class="shutdown-icon">✦</div>
+      <h2>arch_config 服务已停止</h2>
+      <p>本地配置服务已安全退出。你可以直接关闭此浏览器标签页，或在终端重新输入 <code>arch_config</code> 启动。</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    window.__ARCH_CONFIG__ = __ARCH_CONFIG_BOOTSTRAP__;
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

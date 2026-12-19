@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arch-config"
+version = "1.0.0"
+description = "Interactive Glassmorphic Web GUI Configurator for Arch Linux (inspired by fish_config)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+arch_config = "arch_config.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["arch_config*"]
+
+[tool.setuptools.package-data]
+arch_config = ["web/*"]
